@@ -1,0 +1,119 @@
+/* ============================================================
+   styles.css
+   ============================================================ */
+
+/* ===== tokens ===== */
+:root {
+  --background: oklch(96.5% .002 247);      /* page background, light grey */
+  --surface: oklch(97.2% .004 265);         /* step 1 card */
+  --card: oklch(98.5% .003 247);            /* step 2 list rows */
+  --foreground: oklch(17% .04 265);         /* main text, step 2 button */
+  --muted-foreground: oklch(55.4% .046 257.417);
+  --border: oklch(92.9% .013 255.508);
+  --ink: oklch(16% .02 265);                /* step 1 icon tile + button */
+  --ink-foreground: oklch(99% 0 0);
+  --primary-foreground: oklch(98.4% .003 247.858);
+  --step-icon: oklch(94% .03 10);           /* pale pink icon tiles */
+  --radius-3xl: 22px;                       /* .625rem + 12px, same as source */
+  --shadow-card: 0 24px 48px -24px oklch(16% .02 265 / .45);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);
+  --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-inter: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ===== base ===== */
+*, *::before, *::after { box-sizing: border-box; border: 0 solid var(--border); }
+html { -webkit-text-size-adjust: 100%; line-height: 1.5; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-size: 16px; line-height: 24px; -webkit-font-smoothing: antialiased; }
+h1, p, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+img, svg { display: block; }
+svg { flex-shrink: 0; }
+
+/* ===== step-1-open-in-browser ===== */
+.s1 { font-family: var(--font-inter); }
+.s1-main {
+  display: flex; min-height: 100vh; min-height: 100svh;
+  align-items: center; justify-content: center;
+  padding: 0 20px; font-family: var(--font-system); background: var(--background);
+}
+.s1-card {
+  width: 100%; max-width: 384px; text-align: center;
+  padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-3xl);
+  background: var(--surface); box-shadow: var(--shadow-card);
+}
+.s1-icon {
+  margin: 0 auto; display: flex; width: 56px; height: 56px;
+  align-items: center; justify-content: center;
+  border-radius: 18px; background: var(--ink); color: var(--ink-foreground);
+}
+.s1-icon svg { width: 28px; height: 28px; }
+.s1-card h1 { margin-top: 20px; font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -0.025em; }
+.s1-lead { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
+.s1-btn {
+  margin-top: 24px; display: flex; width: 100%; align-items: center; justify-content: center;
+  padding: 16px 24px; border-radius: 9999px;
+  background: var(--ink); color: var(--ink-foreground);
+  font-size: 16px; line-height: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+  transition: transform .15s cubic-bezier(.4, 0, .2, 1);
+}
+.s1-btn:active { transform: scale(.98); }
+.s1-foot { margin-top: 16px; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--muted-foreground); }
+
+/* ===== step-2-offer ===== */
+.s2 { font-family: var(--font-inter); }
+.s2-main {
+  display: flex; min-height: 100vh; flex-direction: column; align-items: center;
+  padding: 20px; background: var(--background);
+}
+.s2-hero {
+  display: block; width: 100%; max-width: 336px; overflow: hidden;
+  border-radius: var(--radius-3xl); box-shadow: var(--shadow-xl);
+  transition: transform .15s cubic-bezier(.4, 0, .2, 1);
+}
+.s2-hero img { width: 100%; height: auto; }
+.s2-hero:active { transform: scale(.98); }
+@media (hover: hover) { .s2-hero:hover { transform: scale(1.02); } }
+.s2-main h1 {
+  margin-top: 20px; max-width: 384px; text-align: center;
+  font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -0.035em;
+}
+.s2-sub { margin-top: 6px; text-align: center; font-size: 15px; line-height: 1.5; color: var(--muted-foreground); }
+.s2-label { margin-top: 20px; display: flex; align-items: center; gap: 8px; }
+.s2-dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--foreground); }
+.s2-label span:last-child { font-size: 11px; line-height: 1.5; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; color: var(--muted-foreground); }
+.s2-steps { margin-top: 12px; display: flex; width: 100%; max-width: 448px; flex-direction: column; gap: 10px; }
+.s2-steps li {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: 18px; background: var(--card);
+}
+.s2-step-icon {
+  display: flex; width: 36px; height: 36px; flex-shrink: 0; align-items: center; justify-content: center;
+  border-radius: 10px; background: var(--step-icon);
+}
+.s2-step-icon svg { width: 16px; height: 16px; }
+.s2-step-text { flex: 1; min-width: 0; }
+.s2-step-title { display: block; font-size: 15px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+.s2-step-sub { display: block; font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.s2-num {
+  display: flex; width: 24px; height: 24px; flex-shrink: 0; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: 9999px; background: var(--background);
+  font-size: 12px; line-height: 16px; font-weight: 700;
+}
+.s2-btn {
+  margin-top: 16px; display: flex; width: 100%; max-width: 448px; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px 0; border-radius: 9999px;
+  background: var(--foreground); color: var(--primary-foreground);
+  font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em;
+  transition: transform .15s cubic-bezier(.4, 0, .2, 1);
+}
+.s2-btn svg { width: 16px; height: 16px; }
+.s2-btn:active { transform: scale(.98); }
+@media (hover: hover) { .s2-btn:hover { transform: scale(1.01); } }
+.s2-legal { margin-top: 14px; text-align: center; font-size: 11px; line-height: 16px; color: var(--muted-foreground); }
+
+/* ===== reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .s1-btn, .s2-hero, .s2-btn { transition: none; }
+}
